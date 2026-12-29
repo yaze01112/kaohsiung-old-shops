@@ -159,7 +159,7 @@ $(function () {
   }
 
   function getWalkAdvice(temperature, rainChance) {
-    if (rainChance >= 60) return "帶把傘，沿著騎樓走也淋不太到。";
+    if (rainChance >= 50) return "帶把傘，沿著騎樓走也淋不太到。";
     if (temperature >= 32) return "很熱，先排一家冰店，傍晚再走遠一點。";
     if (temperature >= 26) return "有點暖，記得喝水，冰店正好派上用場。";
     if (temperature >= 18) return "很適合走路，出門吧。";
