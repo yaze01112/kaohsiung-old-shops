@@ -1,5 +1,7 @@
 # 還開著｜高雄鹽埕區觀光美食介紹網站
 
+組員：智慧商務系一甲　陳亞澤、曾翊睿
+
 線上預覽：https://yaze01112.github.io/kaohsiung-old-shops/
 
 開啟方式：解壓縮後，用瀏覽器打開 `index.html`（天氣需要連網）
