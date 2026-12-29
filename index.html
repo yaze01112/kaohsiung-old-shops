@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>還開著｜高雄鹽埕區觀光美食介紹網站</title>
+  <meta name="description" content="高雄鹽埕區觀光美食介紹網站：從 1908 年到 1990 年，十家還在營業的老店。拖動年份看它們依序亮燈，排出自己的散步路線。">
+  <meta name="theme-color" content="#1f5145">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- 導覽列：捲動後變成毛玻璃，手機版收成漢堡選單 -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top">還開著</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <ul>
+        <li><a href="#story">街區故事</a></li>
+        <li><a href="#map">年代地圖</a></li>
+        <li><a href="#shops">十家老店</a></li>
+        <li><a href="#route">我的路線</a></li>
+      </ul>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">音效：關</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 首屏：背景影片、直式招牌、天氣 -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="assets/images/arcade-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/videos/arcade-walk.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-inner">
+        <h1 class="hero-sign" id="heroTitle">
+          <!-- 鐵窗花外框：頁面載入時線條會依序畫出 -->
+          <svg class="sign-grille" viewBox="0 0 220 620" aria-hidden="true" focusable="false">
+            <rect class="draw" pathLength="1" x="10" y="10" width="200" height="600"/>
+            <path class="draw" pathLength="1" d="M10 60H60V10M210 60H160V10M10 560H60V610M210 560H160V610"/>
+            <path class="draw" pathLength="1" d="M35 10V35H10M185 10V35H210M35 610V585H10M185 610V585H210"/>
+            <path class="draw" pathLength="1" d="M85 10L110 38L135 10M85 610L110 582L135 610"/>
+          </svg>
+          <span class="hero-sign-text" aria-hidden="true"><span>還</span><span>開</span><span>著</span></span>
+          <span class="visually-hidden">還開著：高雄鹽埕區觀光美食介紹網站</span>
+        </h1>
+
+        <div class="hero-copy">
+          <p class="hero-subtitle">高雄鹽埕<br>觀光美食地圖</p>
+          <p class="hero-lead">最老的一家從 1908 年做到現在。這裡有十家還亮著燈的店，挑幾家排成一條路線，今天就能走。</p>
+          <p class="hero-actions">
+            <a class="btn btn-lamp" href="#map">從 1908 年開始走</a>
+            <a class="btn btn-ghost" href="#route">直接排路線</a>
+          </p>
+        </div>
+
+        <!-- 天氣：內容由 main.js 向 Open-Meteo 取得 -->
+        <aside class="weather" id="weather" aria-live="polite" aria-label="鹽埕現在的天氣">
+          <p class="weather-place">鹽埕現在</p>
+          <p class="weather-main" id="weatherMain">讀取天氣中</p>
+          <p class="weather-advice" id="weatherAdvice">正在向氣象服務詢問。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 街區故事：雜誌式不對稱排版 -->
+    <section class="story section" id="story" aria-labelledby="storyTitle">
+      <h2 class="section-title reveal" id="storyTitle">先是鹽田，<br>後來是銀座</h2>
+
+      <article class="story-yancheng reveal">
+        <h3>鹽埕</h3>
+        <p>這一帶原本是鹽田和魚塭。日本時代浚深高雄港，挖出來的泥沙填成新的街區，1939 年市政中心也搬了過來。</p>
+        <p>1960 年代，船員和美軍從港口上岸，舶來品、五金和小吃跟著聚集。後來市中心外移，人潮散了，有些店沒有跟著走。</p>
+      </article>
+
+      <figure class="photo photo-ginza reveal">
+        <img src="assets/images/ginza-1939.jpg" width="953" height="615" loading="lazy" alt="黑白明信片：1939 年的高雄銀座，三層樓的連棟商場與騎樓，路上有人騎腳踏車">
+        <figcaption>明信片上的高雄銀座，印著昭和十四年（1939）。它就是後來的國際商場。</figcaption>
+      </figure>
+
+      <figure class="photo photo-balcony reveal">
+        <img src="assets/images/balcony.jpg" width="1500" height="1000" loading="lazy" alt="鹽埕老建築的洗石子陽台，窗上裝著白色鐵窗花，欄杆是生鏽的菱格鐵條">
+        <figcaption>建國市場一帶的老陽台。洗石子牆和鐵窗花，就是這個網站的顏色。</figcaption>
+      </figure>
+
+      <figure class="photo photo-market reveal">
+        <img src="assets/images/old-market.jpg" width="1183" height="789" loading="lazy" alt="街道盡頭的紅色招牌寫著鹽埕老街賊仔市，兩旁是老公寓和遮雨棚">
+        <figcaption>富野路上的賊仔市，早年以二手貨和舶來品出名。</figcaption>
+      </figure>
+
+      <article class="story-hamasen reveal">
+        <h3>哈瑪星</h3>
+        <p>隔壁的哈瑪星也是填出來的土地。兩條濱海鐵路通往港口和漁市，日文叫「濱線」（Hamasen），念久了就成了地名。</p>
+        <p>1930 到 1960 年代是遠洋漁業最風光的時候，代天宮廟口的小吃攤，餵飽了整個碼頭的人。</p>
+      </article>
+
+      <figure class="photo photo-hamasen reveal">
+        <img src="assets/images/hamasen-old.jpg" width="953" height="701" loading="lazy" alt="黑白老照片：從山上俯瞰早期的哈瑪星，水道兩側停滿漁船">
+        <figcaption>從山上往下看的早期哈瑪星，水道裡停滿了船。</figcaption>
+      </figure>
+
+      <figure class="photo photo-qixian reveal">
+        <img src="assets/images/qixian-road.jpg" width="1183" height="755" loading="lazy" alt="七賢三路街角的老街屋，三層樓洗石子立面，一樓是騎樓">
+        <figcaption>七賢三路的街屋，這條路附近就有好幾家本站介紹的老店。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 年代地圖：拖動滑桿，圖釘依創立年份亮燈 -->
+    <section class="map-section" id="map" aria-labelledby="mapTitle">
+      <div class="section map-layout">
+        <div class="map-head reveal">
+          <h2 class="section-title" id="mapTitle">拖動年份，看燈亮起來</h2>
+          <p>每亮一盞，就是一家店開張。點圖釘可以看它的故事。</p>
+        </div>
+
+        <div class="year-control reveal">
+          <output class="year-now" id="yearNow" for="yearRange">1908</output>
+          <div class="year-slider">
+            <label for="yearRange">年份</label>
+            <input type="range" id="yearRange" min="1900" max="1990" value="1908" step="1">
+            <p class="year-count" id="yearCount" aria-live="polite">已經亮了 1 盞燈</p>
+          </div>
+          <button class="btn btn-lamp" id="yearPlay" type="button">自動播放</button>
+        </div>
+
+        <figure class="map-figure reveal">
+          <svg class="map-svg" id="mapSvg" viewBox="0 0 1000 620" role="group" aria-label="鹽埕與哈瑪星示意地圖">
+            <!-- 水域 -->
+            <path class="map-water" d="M0 520C60 500 90 520 150 540C230 566 300 470 380 452C470 432 560 470 640 478C740 488 820 470 896 440L914 330C920 240 880 180 896 100L884 0H948C960 90 940 170 966 250C990 330 960 400 1000 440V620H0Z"/>
+            <g class="map-waves">
+              <path d="M330 540q14 -12 28 0t28 0t28 0"/>
+              <path d="M560 560q14 -12 28 0t28 0t28 0"/>
+              <path d="M790 530q14 -12 28 0t28 0t28 0"/>
+              <path d="M40 580q14 -12 28 0t28 0t28 0"/>
+            </g>
+            <!-- 壽山 -->
+            <path class="map-hill" d="M0 0H392C372 70 300 90 262 160C230 220 150 210 120 280C92 344 60 420 0 440Z"/>
+            <g class="map-trees">
+              <path d="M70 150l22 -40l22 40ZM150 90l22 -40l22 40ZM50 290l22 -40l22 40ZM230 70l22 -40l22 40Z"/>
+            </g>
+            <!-- 道路 -->
+            <g class="map-roads">
+              <path d="M912 268L700 262L604 268L470 286L372 330"/>
+              <path d="M900 226L640 224L540 234"/>
+              <path d="M892 86L700 96L520 112L380 170"/>
+              <path d="M612 20L604 268L640 470"/>
+              <path d="M706 20L700 262L722 480"/>
+              <path d="M806 30L800 266L820 462"/>
+              <path d="M402 0C380 90 340 150 352 240C358 290 372 330 300 372L150 476"/>
+              <path d="M352 392L250 470L160 530"/>
+              <path d="M262 300L212 420"/>
+            </g>
+            <!-- 地名 -->
+            <g class="map-labels">
+              <text x="150" y="200">壽山</text>
+              <text x="926" y="60" class="map-label-water vertical">愛河</text>
+              <text x="470" y="548" class="map-label-water">高雄港</text>
+              <text x="262" y="276" class="map-label-area">哈瑪星</text>
+              <text x="850" y="165" class="map-label-area">鹽埕</text>
+              <text x="884" y="290" class="map-label-road">五福四路</text>
+              <text x="592" y="60" class="map-label-road">七賢三路</text>
+              <text x="686" y="430" class="map-label-road">大勇路</text>
+              <text x="410" y="205" class="map-label-road">鼓山一路</text>
+            </g>
+            <!-- 使用者的散步路線與圖釘，由 main.js 產生 -->
+            <polyline class="map-route" id="mapRoute" points=""/>
+            <g id="mapPins"></g>
+          </svg>
+          <figcaption>手繪示意地圖，位置與比例為概略，出發前請以導航為準。</figcaption>
+        </figure>
+
+        <ol class="lamp-list" id="lampList" aria-label="依年代排列的老店"></ol>
+      </div>
+    </section>
+
+    <!-- 老店圖卡：由 data.js 的陣列產生 -->
+    <section class="section shops" id="shops" aria-labelledby="shopsTitle">
+      <div class="shops-head reveal">
+        <h2 class="section-title" id="shopsTitle">十家，都還開著</h2>
+        <div class="filters" id="filters" role="group" aria-label="篩選老店">
+          <fieldset class="filter-group">
+            <legend>街區</legend>
+            <div class="filter-options" id="districtFilter"></div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>想吃什麼</legend>
+            <div class="filter-options" id="categoryFilter"></div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>排序</legend>
+            <div class="filter-options" id="sortOptions">
+              <label><input type="radio" name="sort" value="old" checked><span>由老到新</span></label>
+              <label><input type="radio" name="sort" value="new"><span>由新到老</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <p class="shops-status" id="shopsStatus" aria-live="polite"></p>
+      <div class="shop-grid" id="shopGrid"></div>
+      <noscript><p>這一區需要開啟 JavaScript 才能顯示。</p></noscript>
+    </section>
+
+    <!-- 我的路線與規劃表單 -->
+    <section class="route-section" id="route" aria-labelledby="routeTitle">
+      <div class="section route-layout">
+        <div class="route-panel reveal">
+          <h2 class="section-title" id="routeTitle">我的散步路線</h2>
+          <p class="route-empty" id="routeEmpty">還沒有加入任何店。到<a href="#shops">十家老店</a>按「加入路線」，或先用現成的：</p>
+          <button class="btn btn-green" id="routeSample" type="button">帶入一條範例路線</button>
+          <ol class="route-list" id="routeList"></ol>
+          <p class="route-hint" id="routeHint" hidden>按住左邊的把手拖曳，或用箭頭調整順序。</p>
+          <p class="route-total" id="routeTotal" aria-live="polite" hidden></p>
+        </div>
+
+        <form class="plan-form reveal" id="planForm" novalidate>
+          <h3>安排出發時間</h3>
+          <p class="field">
+            <label for="planName">暱稱</label>
+            <input type="text" id="planName" name="planName" maxlength="12" autocomplete="nickname" required aria-describedby="planNameError">
+            <span class="field-error" id="planNameError"></span>
+          </p>
+          <div class="field-row">
+            <p class="field">
+              <label for="planDate">日期</label>
+              <input type="date" id="planDate" name="planDate" required aria-describedby="planDateError">
+              <span class="field-error" id="planDateError"></span>
+            </p>
+            <p class="field">
+              <label for="planTime">出發時間</label>
+              <input type="time" id="planTime" name="planTime" value="14:00" required aria-describedby="planTimeError">
+              <span class="field-error" id="planTimeError"></span>
+            </p>
+          </div>
+          <p class="field">
+            <label for="planPeople">人數</label>
+            <select id="planPeople" name="planPeople" required aria-describedby="planPeopleError">
+              <option value="">請選擇</option>
+              <option value="1 個人">1 個人</option>
+              <option value="2 個人">2 個人</option>
+              <option value="3 到 4 個人">3 到 4 個人</option>
+              <option value="5 個人以上">5 個人以上</option>
+            </select>
+            <span class="field-error" id="planPeopleError"></span>
+          </p>
+          <fieldset class="field" id="planInterests" aria-describedby="planInterestsError">
+            <legend>這趟想做的事（至少選一個）</legend>
+            <div class="check-list">
+              <label><input type="checkbox" name="interest" value="吃小吃"> 吃小吃</label>
+              <label><input type="checkbox" name="interest" value="吃冰喝茶"> 吃冰喝茶</label>
+              <label><input type="checkbox" name="interest" value="拍老建築"> 拍老建築</label>
+              <label><input type="checkbox" name="interest" value="聽街區故事"> 聽街區故事</label>
+            </div>
+            <span class="field-error" id="planInterestsError"></span>
+          </fieldset>
+          <p class="field">
+            <label for="planNote">備註（選填）</label>
+            <textarea id="planNote" name="planNote" rows="3" maxlength="100"></textarea>
+          </p>
+          <button class="btn btn-red" type="submit">產生行程表</button>
+          <p class="form-privacy">資料只留在這個頁面，不會傳送到任何地方。</p>
+        </form>
+
+        <article class="ticket" id="ticket" tabindex="-1" hidden aria-labelledby="ticketTitle">
+          <h3 id="ticketTitle"></h3>
+          <p id="ticketMeta"></p>
+          <ol class="ticket-stops" id="ticketStops"></ol>
+          <p class="ticket-note" id="ticketNote"></p>
+          <button class="btn btn-green" id="ticketPrint" type="button">列印行程表</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾：素材授權與資料來源 -->
+  <footer class="site-footer">
+    <div class="section footer-layout">
+      <p class="footer-sign">還開著</p>
+      <section aria-labelledby="creditPhoto">
+        <h2 id="creditPhoto">照片授權</h2>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/?curid=89863135">高雄國際商場拱廊街</a>，地下高雄，<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>（首屏影片與封面由此照片製作，車牌已模糊，改作部分採相同授權）</li>
+          <li><a href="https://commons.wikimedia.org/?curid=126831909">鹽埕區賊仔市</a>，地下高雄，<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/?curid=147189093">鹽埕建國市場</a>，Sin-siōng，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/?curid=147206351">鹽埕區七賢三路街屋</a>，Sin-siōng，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant">CC BY 4.0</a>（已裁切並模糊車牌）</li>
+          <li><a href="https://commons.wikimedia.org/?curid=89605713">高雄銀座明信片</a>、<a href="https://commons.wikimedia.org/?curid=89604996">哈瑪星舊照</a>，高雄市立歷史博物館，公有領域</li>
+        </ul>
+      </section>
+      <section aria-labelledby="creditData">
+        <h2 id="creditData">資料來源</h2>
+        <ul>
+          <li>街區歷史：<a href="https://smiletaiwan.cw.com.tw/article/405">微笑台灣・鹽埕</a>、<a href="https://smiletaiwan.cw.com.tw/article/1764">微笑台灣・哈瑪星</a>、<a href="https://www.mirrormedia.mg/story/20260115food001">鏡週刊</a></li>
+          <li>各店資料的來源列在每家店的介紹視窗裡</li>
+          <li>天氣：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）</li>
+          <li>招牌字型：<a href="https://github.com/NightFurySL2001/WD-XL-font">WD XL 滑油字</a>（SIL OFL 1.1）</li>
+        </ul>
+      </section>
+      <p class="footer-note">基礎網頁設計專題作業，非店家官方網站。店面圖皆為示意插圖，營業時間以店家公告為準。</p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15L12 7L20 15"/></svg>
+  </button>
+
+  <!-- 老店詳情彈窗：內容由 main.js 填入 -->
+  <dialog class="shop-dialog" id="shopDialog" aria-labelledby="dialogName">
+    <article class="dialog-body">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="關閉">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5L19 19M19 5L5 19"/></svg>
+      </button>
+      <figure class="dialog-figure">
+        <img id="dialogImage" src="assets/images/favicon.svg" alt="">
+        <figcaption>示意插圖</figcaption>
+      </figure>
+      <div class="dialog-content">
+        <p class="dialog-year" id="dialogYear"></p>
+        <h2 id="dialogName"></h2>
+        <p class="dialog-warning" id="dialogWarning" hidden>這家店近期是否營業還沒確認，出發前請先打電話。</p>
+        <p class="dialog-story" id="dialogStory"></p>
+        <dl class="dialog-info" id="dialogInfo"></dl>
+        <p class="dialog-sources" id="dialogSources"></p>
+        <button class="btn btn-red" id="dialogAdd" type="button">加入路線</button>
+      </div>
+    </article>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script src="js/vendor/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
